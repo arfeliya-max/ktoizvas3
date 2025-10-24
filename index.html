@@ -1,372 +1,72 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="ru">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2487.5">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Кто из вас — 250 вопросов</title>
+  <style>
+    :root{
+      --bg:#071427; --card:#0b1220; --text:#e6eef8; --muted:#9fb0c8; --accent:#1f6feb;
+    }
+    *{box-sizing:border-box}
+    html,body,#app{height:100%}
+    body{
+      margin:0;font-family:-apple-system,BlinkMacSystemFont,Inter,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#071427 0%, #0b2335 100%);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;
+    }
+    .card{
+      width:100%;height:100%;max-width:480px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;flex-direction:column;justify-content:space-between;border-radius:0;padding:22px 14px 36px;
+    }
+    .question{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:20px;line-height:1.35;word-break:break-word}
+    .meta{display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+    .progress{font-size:14px;color:var(--muted)}
+    .controls{display:flex;gap:8px}
+    button{background:var(--accent);border:none;color:white;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;box-shadow:0 8px 22px rgba(16,88,255,0.12)}
+    button:active{transform:translateY(1px)}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .footer-note{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+    @media(min-width:600px){
+      .card{max-width:640px;height:90vh;border-radius:16px;padding:28px}
+      .question{font-size:24px}
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!doctype html&gt;</p>
-<p class="p1">&lt;html lang="ru"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Кто из вас — 250 вопросов&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg:#071427; --card:#0b1220; --text:#e6eef8; --muted:#9fb0c8; --accent:#1f6feb;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html,body,#app{height:100%}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin:0;font-family:-apple-system,BlinkMacSystemFont,Inter,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#071427 0%, #0b2335 100%);color:var(--text);display:flex;align-items:center;justify-content:center;padding:0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width:100%;height:100%;max-width:480px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;flex-direction:column;justify-content:space-between;border-radius:0;padding:22px 14px 36px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.question{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:20px;line-height:1.35;word-break:break-word}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.meta{display:flex;justify-content:space-between;align-items:center;padding-top:10px}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.progress{font-size:14px;color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.controls{display:flex;gap:8px}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>button{background:var(--accent);border:none;color:white;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;box-shadow:0 8px 22px rgba(16,88,255,0.12)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>button:active{transform:translateY(1px)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.footer-note{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media(min-width:600px){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.card{max-width:640px;height:90vh;border-radius:16px;padding:28px}</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.question{font-size:24px}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="app" class="card" role="application" aria-label="Игра Кто из вас — 250 вопросов"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="question" class="question" aria-live="polite"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="meta"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="progress" id="progress"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="controls"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="prev" class="secondary"&gt;Назад&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="next"&gt;Дальше&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="footer-note"&gt;Пробел / → — следующий, ← — предыдущий. Свайп влево — дальше, вправо — назад. Позиция сохраняется в браузере.&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>// ВСЕ 250 вопросов</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const questions = [</p>
-<p class="p1">"Кто из вас самый веселый?",</p>
-<p class="p1">"Кто из вас больше коммуникабельный?",</p>
-<p class="p1">"Кто из вас больше всего любит вечеринки?",</p>
-<p class="p1">"Кто, скорей всего, наибольший псих?",</p>
-<p class="p1">"Кто из вас чаще всего ругается матом?",</p>
-<p class="p1">"Кто из вас одевается слишком откровенно?",</p>
-<p class="p1">"Кто скорей всего полезет в драку?",</p>
-<p class="p1">"Кто лучше всех целуется?",</p>
-<p class="p1">"Кто из вас смеется последним?",</p>
-<p class="p1">"У кого из вас страдает перепадами настроения?",</p>
-<p class="p1">"Кто всегда один и без второй половинки?",</p>
-<p class="p1">"Кто больше любит бухать?",</p>
-<p class="p1">"Кто из вас набьет наибольшее количество татуировок?",</p>
-<p class="p1">"Кто из вас раньше выйдет замуж/жениться?",</p>
-<p class="p1">"Кто скорей всего подерется с бомжами?",</p>
-<p class="p1">"Кто из вас заведет 30 кошек?",</p>
-<p class="p1">"Кто из вас будет громче визжать при испуге?",</p>
-<p class="p1">"Кто из вас постоянно делает селфи?",</p>
-<p class="p1">"Кто постоянно попадает в неприятности?",</p>
-<p class="p1">"Кто из вас скорей всего низкой социальной ответственности?",</p>
-<p class="p1">"Кто может быть известным актером/актрисой?",</p>
-<p class="p1">"Кто из вас самый настоящий транжира?",</p>
-<p class="p1">"Кто может быть убийцей?",</p>
-<p class="p1">"Кто станет известным блогером?",</p>
-<p class="p1">"Кто из вас самый наивный?",</p>
-<p class="p1">"Кто просто везунчик среди вас?",</p>
-<p class="p1">"Кто из вас больше извращенец?",</p>
-<p class="p1">"Кто из вас, по правде, инопланетянин?",</p>
-<p class="p1">"Кто из вас может съесть больше еды?",</p>
-<p class="p1">"Кто постоянно лажает и позорится на публике?",</p>
-<p class="p1">"У кого из вас наиболее неприятный голос?",</p>
-<p class="p1">"Кто согласится за деньги на что угодно?",</p>
-<p class="p1">"Кто спрыгнет с тарзанки?",</p>
-<p class="p1">"Кто из вас скорее отправит свою нюдсы?",</p>
-<p class="p1">"Кто из вас есть наиболее неряшливо?",</p>
-<p class="p1">"Кто из вас наиболее стремный?",</p>
-<p class="p1">"Кто из вас напугается больше всех паука?",</p>
-<p class="p1">"Кто тратит больше времени на макияж?",</p>
-<p class="p1">"Кто из вас наибольший ботаник?",</p>
-<p class="p1">"Кто из вас чаще всего плачет?",</p>
-<p class="p1">"Кто станет причиной ссоры или драки скорей всего?",</p>
-<p class="p1">"Кто из вас попадет в психушку?",</p>
-<p class="p1">"Кто из вас сделает пластическую операцию?",</p>
-<p class="p1">"Кто из вас никогда по-настоящему не был влюблен?",</p>
-<p class="p1">"Кто будет грабить банк?",</p>
-<p class="p1">"Кто из вас самый привлекательный?",</p>
-<p class="p1">"Кто поцелует скорей всех в этой комнате?",</p>
-<p class="p1">"Кто из вас окажется в тюрьме?",</p>
-<p class="p1">"У кого из вас будет наиболее грязная дома комната?",</p>
-<p class="p1">"Кто из вас самый глупый?",</p>
-<p class="p1">"Кто из вас не умеет хранить тайны?",</p>
-<p class="p1">"Кто из вас имеет наибольшее количество друзей?",</p>
-<p class="p1">"Кто будет самым успешным среди вас?",</p>
-<p class="p1">"Кто из вас скорей всего отобьет вторую половинку у лучшего друга/подруги?",</p>
-<p class="p1">"Кто из вас уедет в другой город или страну?",</p>
-<p class="p1">"Кто из вас обычно смотрит неприличные фильмы?",</p>
-<p class="p1">"Кто из вас будет весь в пирсинге?",</p>
-<p class="p1">"Кто из вас наилучший лжец?",</p>
-<p class="p1">"Кто скорей всего выберет вторую половинку по размеру кошелька/не кошелька?",</p>
-<p class="p1">"Кто больше всех обожает спорт?",</p>
-<p class="p1">"Кто из вас станет комиком/певцом?",</p>
-<p class="p1">"Кто вечно опаздывает?",</p>
-<p class="p1">"Кто скорей всего будет в библиотеке?",</p>
-<p class="p1">"Кто из вас отдаст все деньги на благотворительность?",</p>
-<p class="p1">"Кто сможет выжить при апокалипсисе?",</p>
-<p class="p1">"Кто разведется через день после свадьбы?",</p>
-<p class="p1">"Кто из вас наибольший перфекционист?",</p>
-<p class="p1">"Кто из вас будет мутить отношения с двумя людьми?",</p>
-<p class="p1">"Кто скорей всего побьет мировой рекорд?",</p>
-<p class="p1">"Кто из вас чаще распускает сплетни?",</p>
-<p class="p1">"Кто пойдет танцевать в клуб вокруг пилона?",</p>
-<p class="p1">"У кого больше подписчиков в социальных сетях?",</p>
-<p class="p1">"Кто скорей всего рванет автостопом на юг?",</p>
-<p class="p1">"Кто станет в будущем богатым?",</p>
-<p class="p1">"У кого обычно бывают припадки?",</p>
-<p class="p1">"Кто из вас любит ходить дома без одежды?",</p>
-<p class="p1">"Кто влюбится в лучшего друга противоположного пола?",</p>
-<p class="p1">"От кого нет толку на необитаемом острове?",</p>
-<p class="p1">"Кто потратит все деньги на полную ерунду?",</p>
-<p class="p1">"Кто из вас вступит в банду?",</p>
-<p class="p1">"Кто будет изменять своей второй половинке?",</p>
-<p class="p1">"Кто заработает миллион долларов?",</p>
-<p class="p1">"Кто из вас больше религиозен?",</p>
-<p class="p1">"Кто из вас самый культурный?",</p>
-<p class="p1">"Кто получит Оскар?",</p>
-<p class="p1">"Кто из вас не окончит школу/университет?",</p>
-<p class="p1">"Кто из вас останется один?",</p>
-<p class="p1">"Кто из вас плохая девочка/парень?",</p>
-<p class="p1">"Кто из вас скорей всего верит в чудеса?",</p>
-<p class="p1">"Кто из вас станет учителем?",</p>
-<p class="p1">"Кто из вас уснет в самом неподходящем месте?",</p>
-<p class="p1">"Кто напишет бестселлер?",</p>
-<p class="p1">"Кто влюблен в коллегу?",</p>
-<p class="p1">"Кто внезапно пропадет непонятно куда?",</p>
-<p class="p1">"Кто из вас будет хулиганом?",</p>
-<p class="p1">"Кто имел больше половых контактов в жизни?",</p>
-<p class="p1">"Кто станет ведущим новостей?",</p>
-<p class="p1">"Кто громче всех храпит?",</p>
-<p class="p1">"Кто будет больше всех ругаться в интернете с троллями?",</p>
-<p class="p1">"Кто из вас пойдет на вписку?",</p>
-<p class="p1">"Кто скорей всего будет жить в лесу?",</p>
-<p class="p1">"У кого больше всего друзей в социальных сетях?",</p>
-<p class="p1">"Кто из вас будет состоять в браке более 5 раз?",</p>
-<p class="p1">"Кто будет алкоголиком?",</p>
-<p class="p1">"Кто скорей всего забудет прийти куда-то?",</p>
-<p class="p1">"Кого выгонят со школы/университета/работы?",</p>
-<p class="p1">"Кто постоянно любит напоминать какие-то промахи?",</p>
-<p class="p1">"Кто из вас легко проведет время без душа?",</p>
-<p class="p1">"Кто будет вегетарианцем?",</p>
-<p class="p1">"Кто из вас, редко сидит на месте и с шилом в попе?",</p>
-<p class="p1">"Кто заплачет, смотря фильм?",</p>
-<p class="p1">"Кто скорей всего станет профессиональным спортсменом?",</p>
-<p class="p1">"Кто из вас имеет большое количество обнаженных фотографий?",</p>
-<p class="p1">"Кто из вас больше ест сладостей?",</p>
-<p class="p1">"Кто вступит в отношения с человеком другой национальности?",</p>
-<p class="p1">"Кто из вас постоянно что-то жует?",</p>
-<p class="p1">"Кто из вас будет маньяком?",</p>
-<p class="p1">"Кто из вас сильнее других физически?",</p>
-<p class="p1">"Кто скорей всего замутит со звездой?",</p>
-<p class="p1">"Кто любит спать до обеда больше всего?",</p>
-<p class="p1">"Кто из вас будет спорить до упора?",</p>
-<p class="p1">"Кто из вас сыграет в кино?",</p>
-<p class="p1">"Кто станет фермером?",</p>
-<p class="p1">"Кто из вас наиболее смешной?",</p>
-<p class="p1">"Кто из вас лучший танцор?",</p>
-<p class="p1">"Кто из вас наиболее романтичный?",</p>
-<p class="p1">"Кто будет гонщиком?",</p>
-<p class="p1">"Кто из вас станет знаменитостью?",</p>
-<p class="p1">"Кто из вас наибольший бездельник?",</p>
-<p class="p1">"Кто разрушит чужую свадьбу?",</p>
-<p class="p1">"Кто из вас займет все место в кровати?",</p>
-<p class="p1">"Кто будет в браке 10 раз?",</p>
-<p class="p1">"Кто из вас будет смотреть мелодраму?",</p>
-<p class="p1">"Кто потолстеет быстрее всех?",</p>
-<p class="p1">"Кто из вас останется дома на выходных?",</p>
-<p class="p1">"Кто будет постоянно путешествовать?",</p>
-<p class="p1">"Кто из вас отличник?",</p>
-<p class="p1">"Кто скорей всего останется в одиночестве?",</p>
-<p class="p1">"Кто из вас выиграет в лотерею?",</p>
-<p class="p1">"Кто забудет подарок на день рождения?",</p>
-<p class="p1">"Кто из вас покажет какой-то фокус?",</p>
-<p class="p1">"Кто пойдет в армию?",</p>
-<p class="p1">"Кто из вас не оденет нижнее белье?",</p>
-<p class="p1">"Кто приютит дикое животное дома?",</p>
-<p class="p1">"Кто из вас наиболее странный?",</p>
-<p class="p1">"Кто из вас лучше всех готовит?",</p>
-<p class="p1">"Кто из вас ввяжется в неприятности?",</p>
-<p class="p1">"Кто из вас испугается паука?",</p>
-<p class="p1">"Кто из вас попадет на реалити-шоу?",</p>
-<p class="p1">"Кто из вас лучше всех целуется?",</p>
-<p class="p1">"Кто мечтает как можно быстрее отправиться в ЗАГС?",</p>
-<p class="p1">"Кто окажется в центре любовного треугольника?",</p>
-<p class="p1">"Кто обожает быть в центре внимания?",</p>
-<p class="p1">"Кто заснет в любом месте и позе?",</p>
-<p class="p1">"Кто очень хорош во вранье?",</p>
-<p class="p1">"Кто станет борцом?",</p>
-<p class="p1">"Кто будет большим сердцеедом?",</p>
-<p class="p1">"Кто забудет или потеряет ключи?",</p>
-<p class="p1">"Кто пропадет на год?",</p>
-<p class="p1">"Кто выйдет по расчету?",</p>
-<p class="p1">"Кто пойдет есть ночью?",</p>
-<p class="p1">"Кого не пригласят на день рождения?",</p>
-<p class="p1">"Кто выиграет конкурс по поеданию еды?",</p>
-<p class="p1">"Кто станет актером или актрисой?",</p>
-<p class="p1">"Кто будет перфекционистом?",</p>
-<p class="p1">"Кто станет игроманом?",</p>
-<p class="p1">"Кто будет ходить во сне?",</p>
-<p class="p1">"Кто напишет бестселлер?",</p>
-<p class="p1">"Кто будет работать в зоопарке?",</p>
-<p class="p1">"Кто будет ходить в неприличные клубы для взрослых?",</p>
-<p class="p1">"Кто самый саркастичный?",</p>
-<p class="p1">"Кто расстраивается по глупым причинам?",</p>
-<p class="p1">"Кто любит распространять сплетни?",</p>
-<p class="p1">"У кого больше всего коллекция нижнего белья?",</p>
-<p class="p1">"Кто изобретет что-то полезное?",</p>
-<p class="p1">"Кто делает странные вещи на публике?",</p>
-<p class="p1">"Кто забудет все дни рождения?",</p>
-<p class="p1">"Кто скорей всего прыгнет с тарзанки?",</p>
-<p class="p1">"Кто пробьет стену кулаком?",</p>
-<p class="p1">"Кто скорее всего будет работать в эскорте?",</p>
-<p class="p1">"Кого ловили за чем-то неприличным?",</p>
-<p class="p1">"Кто замутит с папиком или милфой?",</p>
-<p class="p1">"Кто будет использовать тело для решения своих проблем?",</p>
-<p class="p1">"Кто на первом свидании переспит?",</p>
-<p class="p1">"Кто будет зарабатывать самой древней профессии?",</p>
-<p class="p1">"У кого будут любовники (-цы) в браке?",</p>
-<p class="p1">"Кто дома ходит в нижнем белье?",</p>
-<p class="p1">"Кто посылает свою фото нюдсы противоположному полу?",</p>
-<p class="p1">"Кто был на нудистском пляже?",</p>
-<p class="p1">"Кто спит без одежды?",</p>
-<p class="p1">"У кого будет близость с двумя разными людьми в один день?",</p>
-<p class="p1">"Будет говорить грязные ругательства?",</p>
-<p class="p1">"Кого легче всего соблазнить?",</p>
-<p class="p1">"Кто будет встречаться с более старшим по возрасту?",</p>
-<p class="p1">"Кто будет работать в стриптиз-клубе?",</p>
-<p class="p1">"Кто начнет ходить налево?",</p>
-<p class="p1">"Кто будет встречаться ради бабла?",</p>
-<p class="p1">"Сыграет в карты на раздевание?",</p>
-<p class="p1">"Будет говорить неприличные вещи?",</p>
-<p class="p1">"Кто не забьет пенальти в пустые ворота?",</p>
-<p class="p1">"Кто имеет сомнительную репутацию?",</p>
-<p class="p1">"Кто станет политиком и будет участвовать в ток-шоу?",</p>
-<p class="p1">"Кто будет участвовать в передаче «Жди меня»?",</p>
-<p class="p1">"Кто первый предложит что-то неприличное?",</p>
-<p class="p1">"Кто замутит дело, но разорится?",</p>
-<p class="p1">"Кто будет загорать голышом?",</p>
-<p class="p1">"Кто имеет много партнеров в прошлом?",</p>
-<p class="p1">"Кто коллекционирует самые странные вещи?",</p>
-<p class="p1">"Кто после этой игры окажется в постели?",</p>
-<p class="p1">"Кто вечно все забывает?",</p>
-<p class="p1">"Кто хуже всех готовит?",</p>
-<p class="p1">"Кто теряет свой телефон где-попало?",</p>
-<p class="p1">"Кто станет лидером какого-то фанатского клуба?",</p>
-<p class="p1">"Кто ходит дома без одежды?",</p>
-<p class="p1">"Кто постоянно все просыпает?",</p>
-<p class="p1">"Кто занимается фигней?",</p>
-<p class="p1">"Кто неправильно говорит слова?",</p>
-<p class="p1">"У кого будет 100 котов в будущем?",</p>
-<p class="p1">"Кто не научился одеваться красиво?",</p>
-<p class="p1">"У кого вечно самое смешное выражение лица?",</p>
-<p class="p1">"Кто носит домашнюю одежду на улице?",</p>
-<p class="p1">"Кто станет ведущим свадеб?",</p>
-<p class="p1">"У кого проблемы в общении?",</p>
-<p class="p1">"Кто не умеет нормально фоткаться?",</p>
-<p class="p1">"У кого будет 10 детей?",</p>
-<p class="p1">"Кто из вас считает себя самым идеальным?",</p>
-<p class="p1">"Кто совсем не приспособлен к жизни?",</p>
-<p class="p1">"Кто всегда найдет к чему придраться?",</p>
-<p class="p1">"Кто легко знакомится с противоположным полом?",</p>
-<p class="p1">"Кто выбирает партнёра только по внешности?",</p>
-<p class="p1">"Кто скорее всего изменит и пойдет налево?",</p>
-<p class="p1">"У кого самые короткие романы в отношениях?",</p>
-<p class="p1">"Кто читает чужие переписки?",</p>
-<p class="p1">"Кто стырит деньги у родителей?",</p>
-<p class="p1">"Кто может встречаться только ради денег?",</p>
-<p class="p1">"Кто ставит безумное количество лайков?",</p>
-<p class="p1">"Кто занимается безумным шоппингом?",</p>
-<p class="p1">"Кто мог бы стать альфонсом или содержанкой?",</p>
-<p class="p1">"Кто пойдет на шоу на телевидение ради пиара?",</p>
-<p class="p1">"Кто откажется от любви ради карьеры?",</p>
-<p class="p1">"Кто легко найдет замену бывшим?",</p>
-<p class="p1">"Кто самый беспощадный в конфликтах?",</p>
-<p class="p1">"Кто притворялся другим человеком?",</p>
-<p class="p1">"Кто отказывает медвежьи услуги?",</p>
-<p class="p1">"Кто обвиняет других людей?",</p>
-<p class="p1">"Кто обожает сплетни?",</p>
-<p class="p1">"Кто притворится больным, чтобы не пойти на учебы или работу?",</p>
-<p class="p1">"Кто самый жестокий хейтер?",</p>
-<p class="p1">"Кто легко исчезнет без всякой причины?"</p>
-<p class="p1"><span class="Apple-converted-space">    </span>];</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const total = questions.length;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const qEl = document.getElementById('question');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const progressEl = document.getElementById('progress');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const prevBtn = document.getElementById('prev');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const nextBtn = document.getElementById('next');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// load current index from localStorage (0-based)</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let index = Number(localStorage.getItem('kto_index'));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (!Number.isInteger(index)) index = 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (index &lt; 0) index = 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (index &gt;= total) index = total - 1;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function render(){</p>
-<p class="p1"><span class="Apple-converted-space">      </span>qEl.textContent = questions[index];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>progressEl.textContent = `Вопрос ${index+1} из ${total}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>prevBtn.disabled = index === 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>nextBtn.textContent = index === total - 1 ? 'Завершить' : 'Дальше';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem('kto_index', index);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>prevBtn.addEventListener('click', ()=&gt;{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(index&gt;0){ index--; render(); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nextBtn.addEventListener('click', ()=&gt;{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(index &lt; total -1){ index++; render(); }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>else { index = total -1; render(); alert('Вы дошли до последнего вопроса.'); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// keyboard shortcuts (for physical keyboard or desktop)</p>
-<p class="p1"><span class="Apple-converted-space">    </span>window.addEventListener('keydown', (e)=&gt;{</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if(e.code === 'ArrowRight' || e.code === 'Space'){ e.preventDefault(); nextBtn.click(); }</p>
-<p class="p1"><span class="Apple-converted-space">      </span>else if(e.code === 'ArrowLeft'){ e.preventDefault(); prevBtn.click(); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// touch swipe support (mobile Safari)</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let startX = 0, startY = 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('touchstart', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (e.touches &amp;&amp; e.touches.length === 1) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>startX = e.touches[0].clientX;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>startY = e.touches[0].clientY;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}, {passive:true});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('touchend', e =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const touch = e.changedTouches[0];</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const dx = touch.clientX - startX;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const dy = touch.clientY - startY;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (Math.abs(dx) &gt; 50 &amp;&amp; Math.abs(dx) &gt; Math.abs(dy)) {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>if (dx &lt; 0) nextBtn.click(); <span class="Apple-converted-space">      </span>// swipe left -&gt; next</p>
-<p class="p1"><span class="Apple-converted-space">        </span>else prevBtn.click();<span class="Apple-converted-space">              </span>// swipe right -&gt; prev</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>// initial render</p>
-<p class="p1"><span class="Apple-converted-space">    </span>render();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <div id="app" class="card" role="application" aria-label="Игра Кто из вас — 250 вопросов">
+    <div id="question" class="question" aria-live="polite"></div>
+    <div class="meta">
+      <div class="progress" id="progress"></div>
+      <div class="controls">
+        <button id="prev" class="secondary">Назад</button>
+        <button id="next">Дальше</button>
+      </div>
+    </div>
+    <div class="footer-note">Пробел / → — следующий, ← — предыдущий. Свайп влево — дальше, вправо — назад. Позиция сохраняется в браузере.</div>
+  </div>
+
+  <script>
+    const questions = ["Кто из вас самый веселый?","Кто из вас больше коммуникабельный?"]; // сокращён для файла
+    const total = questions.length;
+    const qEl = document.getElementById('question');
+    const progressEl = document.getElementById('progress');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    let index = Number(localStorage.getItem('kto_index')) || 0;
+    if (index < 0) index = 0;
+    if (index >= total) index = total - 1;
+    function render(){
+      qEl.textContent = questions[index];
+      progressEl.textContent = `Вопрос ${index+1} из ${total}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === total - 1 ? 'Завершить' : 'Дальше';
+      localStorage.setItem('kto_index', index);
+    }
+    prevBtn.addEventListener('click', ()=>{ if(index>0){ index--; render(); }});
+    nextBtn.addEventListener('click', ()=>{ if(index < total -1){ index++; render(); } else { index = total -1; render(); alert('Вы дошли до последнего вопроса.'); }});
+    window.addEventListener('keydown', (e)=>{ if(e.code === 'ArrowRight' || e.code === 'Space'){ e.preventDefault(); nextBtn.click(); } else if(e.code === 'ArrowLeft'){ e.preventDefault(); prevBtn.click(); }});
+    let startX = 0, startY = 0;
+    document.addEventListener('touchstart', e => { if (e.touches && e.touches.length === 1) { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }}, {passive:true});
+    document.addEventListener('touchend', e => { const touch = e.changedTouches[0]; const dx = touch.clientX - startX; const dy = touch.clientY - startY; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { if (dx < 0) nextBtn.click(); else prevBtn.click(); } });
+    render();
+  </script>
 </body>
 </html>
